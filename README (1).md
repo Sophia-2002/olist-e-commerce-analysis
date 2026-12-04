@@ -207,3 +207,7 @@ Each delivered order was grouped by delay (actual vs estimated delivery date) an
 ## Next Steps
 
 - Build a Power BI dashboard on top of these queries (revenue trend, cohort heatmap, delivery vs score, seller Pareto chart).
+  
+ ---
+**Author:** Sophia Su · [LinkedIn](https://www.linkedin.com/in/yi-wen-su-523a54433)
+
