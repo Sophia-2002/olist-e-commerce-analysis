@@ -1,0 +1,5 @@
+delay_group	n_orders	avg_score	negative_pct
+early	87979	4.29	9.21
+on_time	1279	4.03	12.43
+late_1_7	3597	2.71	49.37
+late_7plus	2781	1.70	79.29
