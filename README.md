@@ -44,9 +44,23 @@ olist-sql-analysis/
 │   ├── 06_q3_delivery_vs_review.sql
 │   ├── 07_q4_seller_performance.sql
 │   └── 08_q5_fulfilment_funnel.sql
+├── powerbi_data/                              -- query outputs exported from MySQL (.tsv), used by Power BI
+│   ├── monthly_revenue.tsv
+│   ├── category_revenue.tsv
+│   ├── cohort_retention.tsv
+│   ├── delay_vs_score.tsv
+│   ├── seller_quintiles.tsv
+│   ├── risk_sellers.tsv
+│   └── funnel.tsv
+├── powerbi/
+│   └──olist_powerbi.pbix             -- 5-page interactive dashboard
 └── images/
+    ├── 01_overview.png
+    ├── 02_revenue.png
+    ├── 03_retention.png
+    ├── 04_delivery.png
+    └── 05_sellers.png
 ```
-
 ---
 
 ## Data Preparation
@@ -198,16 +212,42 @@ Each delivered order was grouped by delay (actual vs estimated delivery date) an
 
 ## How to Reproduce
 
-1. Download the dataset from Kaggle and place the CSV files in `data/`.
+1. Download the dataset from Kaggle and place the CSV files in `powerbi_data/`.
 2. Create a MySQL database and import each CSV as a table, using these names: `orders`, `order_items`, `payments`, `reviews`, `customers`, `products`, `sellers`, `geolocation`, `category_translation`.
 3. Run the scripts in `sql/` in order (`01` → `08`). `02_data_cleaning.sql` creates the `*_clean` tables that the later scripts use.
 
 ---
+## Power BI Dashboard
 
-## Next Steps
+A 5-page interactive dashboard built on the SQL outputs above.
 
-- Build a Power BI dashboard on top of these queries (revenue trend, cohort heatmap, delivery vs score, seller Pareto chart).
+![Overview](powerbi/screenshots/01_overview.png)
 
+| Page | Business question |
+|---|---|
+| Overview | How big is the business, and what drives growth? |
+| Revenue | When did revenue grow, and which categories lead? |
+| Retention | Do customers come back? |
+| Delivery | How do late deliveries affect ratings? |
+| Sellers | Is revenue concentrated, and which top sellers are at risk? |
+
+<details>
+<summary>View all pages</summary>
+
+![Revenue](powerbi/screenshots/02_revenue.png)
+![Retention](powerbi/screenshots/03_retention.png)
+![Delivery](powerbi/screenshots/04_delivery.png)
+![Sellers](powerbi/screenshots/05_sellers.png)
+
+</details>
+
+### Technical notes
+- **DAX measures** for all KPIs (e.g. AOV = total revenue ÷ total orders, not an average of monthly AOVs)
+- **Cumulative share** for the Pareto chart using `CALCULATE` + `FILTER` + `ALL`
+- **Matrix totals disabled** on the cohort heatmap, since retention rates are not additive
+- Auto date/time disabled, because data was pre-aggregated to monthly level in SQL
+- Custom theme (`olist_theme.json`) for consistent styling
+- 30/90-day repurchase rates are hard-coded from `XX_retention.sql` (not in exported tables)
 ---
 **Author:** Sophia Su · [LinkedIn](https://www.linkedin.com/in/yi-wen-su-523a54433)
 
